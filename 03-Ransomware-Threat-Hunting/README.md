@@ -37,6 +37,7 @@ index="ransomware" EventCode=1 NOT Image="*\\SplunkUniversalForwarder\\*" NOT Im
 | stats count by UtcTime, Image, ParentImage, CommandLine
 | sort count
 ```
+![C2 Execution and Masquerading](01-c2-execution.png)
 
 - SPL Query 2 (Persistence & Anti-Forensics Wipe):
 ```spl
@@ -45,6 +46,7 @@ index="ransomware" EventCode=1 (CommandLine="*Startup*" OR CommandLine="*cipher*
 | stats count by UtcTime, Image, ParentImage, CommandLine
 | sort UtcTime
 ```
+![Startup Persistence and Cipher Wipe](02-persistence-wipe.png)
 ---
 
 ## 4. MITRE ATT&CK Mapping
