@@ -3,7 +3,7 @@
 Welcome to my Security Operations Center (SOC) portfolio. Here I document end-to-end incident investigations, proactive threat hunting, network traffic analysis, and detection engineering using **Splunk (SPL)**, **Sysmon**, **Wireshark**, and the **MITRE ATT&CK** framework.
 
 - **Analyst:** Mohammed Talha
-- - **Focus Areas:** Incident Response, Threat Hunting, SIEM Detection (Splunk SPL), Active Directory Security, Network Traffic Analysis, Detection Engineering (YARA/Sigma)
+- **Focus Areas:** Incident Response, Threat Hunting, SIEM Detection (Splunk SPL), Active Directory Security, Network Traffic Analysis, Detection Engineering (YARA/Sigma)
 
 ## Investigation Index
 
