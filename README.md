@@ -7,3 +7,5 @@ Welcome to my Security Operations Center (SOC) Incident Response & Threat Huntin
 
 ## Incident Reports
 - [02 - LSASS Credential Dumping (T1003.001)](./02-LSASS-Credential-Dumping/README.md)
+- [03 - Ransomware Threat Hunting & C2 Execution](./03-Ransomware-Threat-Hunting)
+
