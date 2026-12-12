@@ -11,7 +11,7 @@
 ## 1. Executive Summary
 - Verdict: True Positive
 - Summary: Proactive threat hunting across 36,632 Sysmon events uncovered an end-to-end ransomware kill chain involving remote WinRM execution, encoded PowerShell commands, MITRE Caldera C2 agents (`sandcat.exe` and masqueraded `splunkd.exe`), Startup folder persistence, and free-space wiping via `cipher.exe`.
-- Impact: Full host compromise with active persistence and anti-forensics disk wiping (`C:\temp\test_del`) designed to prevent file recovery.
+- Business Impact: Full host compromise with active persistence and anti-forensics disk wiping (`C:\temp\test_del`), posing a high risk of critical operational downtime, irreversible data destruction, and potential extortion.
 
 ---
 
@@ -59,6 +59,18 @@ index="ransomware" EventCode=1 (CommandLine="*Startup*" OR CommandLine="*cipher*
 
 ---
 
-## 5. Detection Engineering & Remediation
+## 5. Indicators of Compromise (IOCs)
+
+| Type | Value | Context |
+| :--- | :--- | :--- |
+| **IP Address** | `10.0.1.12` | MITRE Caldera C2 Server (Ports `8888`, `7010`) |
+| **Malicious File** | `C:\Users\Public\sandcat.exe` | Caldera C2 Agent |
+| **Masqueraded File** | `C:\Users\Public\splunkd.exe` | Malicious binary disguised as Splunk daemon |
+| **Persistence Script** | `RunWallpaperSetupInit.cmd` | Deployed in Windows Startup folder |
+| **Wipe Target** | `C:\temp\test_del` | Target directory for `cipher.exe /W` |
+
+---
+
+## 6. Detection Engineering & Remediation
 - Detection & Tuning: Alert on binaries executing from `C:\Users\Public\`, Startup folder modifications (`EventCode=11`), and `cipher.exe /W` execution. Exclude legitimate administrative WinRM scripts (FPs) and monitor for encoded PowerShell payloads.
 - Containment & Remediation: Isolate the compromised host immediately, block C2 IP `10.0.1.12` at the firewall/proxy, remove `sandcat.exe`, `splunkd.exe`, and `RunWallpaperSetupInit.cmd`, and restore encrypted/deleted files from offline backups.
