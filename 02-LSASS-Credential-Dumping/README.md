@@ -41,7 +41,7 @@ index=attack_data EventCode=10 TargetImage="*\\lsass.exe"
 ```
 - Correlated Artifacts: Sysmon `EventCode=10` (LSASS access), `EventCode=1` (Parent chain: `powershell.exe` / `cmd.exe` -> `procdump.exe`), and `EventCode=11` (`lsass_dump.dmp` creation).
 
-![Splunk Detection Output](splunk.png)
+![Splunk Detection Output](splunk.png?v=2)
 
 ---
 
